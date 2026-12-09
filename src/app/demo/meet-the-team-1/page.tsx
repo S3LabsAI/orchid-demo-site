@@ -11,7 +11,7 @@ import { contact, demo, hours, teamFacts } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Meet the team",
   description:
-    "Meet Phi Dang and Lan Nguyen, the owners of Orchid Agency Group Inc., with more than two decades of combined insurance experience.",
+    "Meet Phi Dang, Lan Nguyen and Victoria Dicks of Orchid Agency Group Inc., an owner-run insurance brokerage with more than two decades of combined experience.",
 };
 
 const h2 = "font-serif text-[clamp(36px,4.4vw,62px)] leading-[1.02] font-medium tracking-[-0.02em] text-balance";
@@ -20,7 +20,7 @@ export default function TeamPage() {
   return (
     <>
       <Hero />
-      <Owners />
+      <Members />
       <section id="family" aria-label="Family photos" className="bg-lavender py-[120px]">
         <div className="wrap">
           <FamilyGallery photos={familyPhotos} />
@@ -49,8 +49,8 @@ function Hero() {
           </span>
         </h1>
         <p className="max-w-[580px] animate-fade-up text-[19px] text-mist [animation-delay:500ms]">
-          Two owners with more than two decades of combined insurance experience, both graduates of Iowa State
-          University.
+          An owner-run brokerage: Phi and Lan bring more than two decades of combined insurance experience, and
+          Victoria joins them as a sales producer.
         </p>
       </div>
 
@@ -67,28 +67,32 @@ function Hero() {
   );
 }
 
-function Owners() {
+function Members() {
   const link = "inline-flex min-h-11 items-center gap-3 self-start transition-colors duration-150 hover:text-orchid-600";
   return (
-    <section aria-label="Owners" className="bg-paper py-[120px]">
-      <div className="wrap grid grid-cols-[repeat(auto-fit,minmax(min(520px,100%),1fr))] gap-x-16 gap-y-[72px]">
+    <section aria-label="Team members" className="bg-paper py-[120px]">
+      <div className="wrap grid grid-cols-[repeat(auto-fit,minmax(min(340px,100%),1fr))] gap-x-12 gap-y-[72px]">
         {team.map((person, i) => (
           <article
             key={person.name}
             data-reveal
-            style={stagger(i * 2)}
+            style={stagger(i * 1.5)}
             className="flex flex-col gap-6 border-t border-ink-900 pt-7"
           >
             <div className="flex flex-wrap justify-between gap-x-6 gap-y-1.5">
               <p className="label text-orchid-600">{person.role}</p>
-              <p className="label text-muted">Since {person.since}</p>
+              <p className="label text-muted">{person.tenure}</p>
             </div>
             <Headshot
               person={person}
-              sizes={person.circular ? "(min-width: 600px) 780px, 150vw" : "(min-width: 600px) 520px, 100vw"}
+              sizes={
+                person.circular
+                  ? "(min-width: 1180px) 580px, (min-width: 600px) 780px, 150vw"
+                  : "(min-width: 1180px) 390px, (min-width: 600px) 520px, 100vw"
+              }
               className="max-w-[520px]"
             />
-            <h2 className="font-serif text-[clamp(40px,4.2vw,58px)] leading-none font-medium tracking-[-0.02em] text-ink-900">
+            <h2 className="font-serif text-[clamp(38px,3.4vw,50px)] leading-none font-medium tracking-[-0.02em] text-ink-900">
               {person.name}
             </h2>
             <p className="max-w-[560px] text-body">{person.bio}</p>
@@ -120,7 +124,7 @@ function Consultation() {
             Schedule a <em className="font-normal text-orchid-200">free consultation.</em>
           </h2>
           <p className="max-w-[480px] text-lg text-mist">
-            Have questions about your coverage options? Talk to Phi or Lan and we&apos;ll help you find the right
+            Have questions about your coverage options? Talk to Phi, Lan or Victoria and we&apos;ll help you find the right
             protection.
           </p>
         </div>

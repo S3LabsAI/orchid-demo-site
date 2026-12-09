@@ -11,7 +11,14 @@ export function Headshot({ person, sizes, className = "" }: { person: Person; si
           <Image src={person.photo} alt={person.alt} fill sizes={sizes} className="object-cover" />
         </div>
       ) : (
-        <Image src={person.photo} alt={person.alt} fill sizes={sizes} className="object-cover object-[50%_15%]" />
+        <Image
+          src={person.photo}
+          alt={person.alt}
+          fill
+          sizes={sizes}
+          className="object-cover"
+          style={{ objectPosition: person.position ?? "50% 15%" }}
+        />
       )}
     </div>
   );

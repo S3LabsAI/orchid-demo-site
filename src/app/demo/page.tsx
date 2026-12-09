@@ -8,7 +8,7 @@ import { HeroBackdrop } from "@/components/hero-backdrop";
 import { HeroQuotePanel } from "@/components/hero-quote-panel";
 import { OpenStatus } from "@/components/open-status";
 import { QuoteForm } from "@/components/quote-form";
-import { carriers, team } from "@/lib/media";
+import { carriers, owners } from "@/lib/media";
 import { stagger } from "@/lib/motion";
 import {
   comparison,
@@ -344,11 +344,11 @@ function Team() {
             href={TEAM_PATH}
             className="self-start font-bold text-orchid-800 underline underline-offset-4 hover:text-orchid-600"
           >
-            Meet Phi, Lan and their families
+            Meet the whole team
           </Link>
         </div>
         <div className="grid grid-cols-[repeat(auto-fit,minmax(min(520px,100%),1fr))] gap-6">
-          {team.map((person, i) => (
+          {owners.map((person, i) => (
             <article
               key={person.name}
               data-reveal
@@ -359,7 +359,7 @@ function Team() {
                 <Headshot person={person} sizes={person.circular ? "390px" : "260px"} />
               </div>
               <div className="flex min-w-0 flex-[999_1_260px] flex-col gap-3">
-                <p className="label text-orchid-600">In insurance since {person.since}</p>
+                {person.since ? <p className="label text-orchid-600">In insurance since {person.since}</p> : null}
                 <h3 className="font-serif text-[40px] leading-none font-medium tracking-[-0.02em] text-ink-900">
                   {person.name}
                 </h3>

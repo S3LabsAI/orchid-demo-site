@@ -11,6 +11,7 @@ import family5 from "@/assets/family/family-5.jpg";
 import family6 from "@/assets/family/family-6.jpg";
 import lan from "@/assets/team/lan.jpg";
 import phi from "@/assets/team/phi.jpg";
+import victoria from "@/assets/team/victoria.jpg";
 import attune from "@/assets/carriers/attune.png";
 import bhhc from "@/assets/carriers/bhhc.png";
 import biberk from "@/assets/carriers/biberk.png";
@@ -66,7 +67,12 @@ export const carriers: Carrier[] = [
 export type Person = {
   name: string;
   role: string;
-  since: number;
+  /** Owners get a card on the home page; everyone is on the team page. */
+  owner: boolean;
+  /** Shown beside the role on the team page. */
+  tenure: string;
+  /** The year they started in insurance, where the site states one. */
+  since?: number;
   bio: string;
   phone: string;
   phoneHref: string;
@@ -74,6 +80,8 @@ export type Person = {
   photo: StaticImageData;
   /** The source is a circular crop on white, so it is clipped and blended onto the tile. */
   circular: boolean;
+  /** CSS object-position that keeps the face in the square crop. Defaults to "50% 15%". */
+  position?: string;
   alt: string;
 };
 
@@ -81,6 +89,8 @@ export const team: Person[] = [
   {
     name: "Phi Dang",
     role: "Owner and sales producer",
+    owner: true,
+    tenure: "Since 2014",
     since: 2014,
     bio: "Phi built his sales and leadership experience with Nationwide Insurance, Northwestern Mutual and Gallagher Risk Management Services. A proud Iowa State University graduate, he is passionate about helping clients protect what matters most.",
     phone: "(515) 949-4100",
@@ -93,6 +103,8 @@ export const team: Person[] = [
   {
     name: "Lan Nguyen",
     role: "Owner and account manager",
+    owner: true,
+    tenure: "Since 2015",
     since: 2015,
     bio: "Lan gained her customer service and policy processing experience with Nationwide Insurance. An Iowa State University graduate, she is dedicated to attentive support and a smooth experience for every client.",
     phone: "(515) 809-9320",
@@ -102,7 +114,24 @@ export const team: Person[] = [
     circular: false,
     alt: "Lan Nguyen, smiling, with dark hair in a black top",
   },
+  {
+    name: "Victoria Dicks",
+    role: "Sales producer",
+    owner: false,
+    tenure: "4+ years in sales",
+    bio: "Victoria brings more than four years of sales experience and a passion for helping clients find coverage that fits their needs and budget. She enjoys building relationships and making insurance simple and stress-free. Outside of work she loves weightlifting, music festivals and time in nature, and her favorite movie is John Wick: Chapter 4.",
+    phone: "(515) 500-1994",
+    phoneHref: "tel:+15155001994",
+    email: "Victoria@OrchidAG.com",
+    photo: victoria,
+    circular: false,
+    position: "50% 8%",
+    alt: "Victoria Dicks, smiling, with long auburn hair, outdoors",
+  },
 ];
+
+/** Phi and Lan, for the home page. */
+export const owners = team.filter((person) => person.owner);
 
 /** `position` is the CSS object-position that keeps faces in a square crop. */
 export const familyPhotos: { src: StaticImageData; position: string }[] = [
