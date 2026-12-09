@@ -7,43 +7,43 @@ import { demo } from "@/lib/site";
 const REPO = "https://github.com/S3LabsAI/orchid-demo-site";
 
 const demoPages = [
-  { href: demo(), label: "Home", note: "Hero, coverage, explorer, partners" },
-  { href: demo("/meet-the-team-1"), label: "Meet the team", note: "Owner profiles and photos" },
-  { href: demo("/contact"), label: "Contact", note: "Quote request form" },
+  { href: demo(), label: "Home", note: "Skyline hero, carriers, coverage, states map" },
+  { href: demo("/meet-the-team-1"), label: "Meet the team", note: "Owner profiles and family photos" },
+  { href: demo("#quote"), label: "Request a quote", note: "Contact details and quote form" },
 ];
 
 const boards = ["Overview", "Color", "Typography", "Spacing, radius, elevation", "Components", "Applied homepage sample"];
 
 const interactions = [
   {
+    title: "Shopping your coverage",
+    body: "The panel in the hero shows carriers moving from queued to quoted. Switch between commercial, personal, and trucking.",
+    href: demo(),
+  },
+  {
     title: "Coverage explorer",
-    body: "Open a line of coverage, add it to a request, then carry the request into the contact form.",
-    href: demo("#explore"),
-  },
-  {
-    title: "Contact form",
-    body: "Validation, a sending state, and a confirmation. It is simulated, so nothing is sent.",
-    href: demo("/contact?interest=trucking"),
-  },
-  {
-    title: "Carrier partners",
-    body: "Tabs switch between the 13 insurance partners and 13 trucking partners from the live site.",
-    href: demo("#partners"),
-  },
-  {
-    title: "Office hours status",
-    body: "Shows open or closed in Central time, with the next opening when the office is closed.",
-    href: demo("/contact"),
-  },
-  {
-    title: "Photo viewer",
-    body: "Family photos open full size, with previous and next buttons and arrow keys.",
-    href: demo("/meet-the-team-1"),
-  },
-  {
-    title: "Coverage menu",
-    body: "Header dropdown and phone menu jump straight to a line of coverage.",
+    body: "Pick a line of coverage and read what each policy does in plain English, then carry it into the quote form.",
     href: demo("#coverage"),
+  },
+  {
+    title: "States map",
+    body: "A box map of the United States with Orchid's 14 licensed states picked out.",
+    href: demo("#states"),
+  },
+  {
+    title: "Quote form",
+    body: "Choose what to shop, add contact details, and get a confirmation. It is simulated, so nothing is sent.",
+    href: demo("#quote"),
+  },
+  {
+    title: "Family photos",
+    body: "Select any photo on the team page and it moves into the large slot.",
+    href: demo("/meet-the-team-1#family"),
+  },
+  {
+    title: "Motion",
+    body: "The skyline settles in on load, headlines rise line by line, and sections fade up as you scroll.",
+    href: demo(),
   },
 ];
 
@@ -52,14 +52,14 @@ const palette = [
   { name: "Orchid 600", hex: "#7655A2", className: "bg-orchid-600" },
   { name: "Orchid 200", hex: "#CBB7E5", className: "bg-orchid-200" },
   { name: "Lavender", hex: "#EDE7F6", className: "bg-lavender" },
-  { name: "Ink 900", hex: "#161616", className: "bg-ink-900" },
+  { name: "Midnight", hex: "#1B1328", className: "bg-midnight border border-orchid-200/50" },
   { name: "Surface", hex: "#F7F7F7", className: "bg-surface border border-line" },
 ];
 
 const goLive = [
   "Connect the contact form to a real inbox or CRM (it is simulated today).",
-  "Replace the generic SMS consent line with Orchid's own disclaimer.",
-  "Copy team photos and carrier logos off the GoDaddy CDN before the old site is retired.",
+  "Confirm the right to use the Des Moines skyline photo, and get a larger copy: this one is 1,280 pixels wide.",
+  "Add Orchid's SMS consent wording to the quote form if clients will be texted.",
   "Point Privacy and Terms at pages on the new site.",
   "Swap in a rectangular headshot of Phi to match Lan's.",
 ];
@@ -111,9 +111,9 @@ export default function OverviewPage() {
             title="Demo site"
             href={demo()}
             cta="Open the demo"
-            image="/overview/demo-home.jpg"
-            imageAlt="Homepage of the Orchid demo site: headline, quote buttons, and family photo"
-            body="Three pages in the layout of the Fernbrook insurance template, using the Orchid palette and everything on the current site: coverage lines, carriers, states, team, hours, and phone numbers."
+            image="/overview/demo-skyline.jpg"
+            imageAlt="Homepage of the Orchid demo site: headline over the Des Moines skyline at night, with a panel comparing carriers"
+            body="A home page and a team page that open on the Des Moines skyline, using the Orchid palette and everything on the current site: coverage lines, carriers, states, team, hours, and phone numbers."
           >
             <ul className="flex flex-col border-t border-line">
               {demoPages.map((p) => (
@@ -160,7 +160,7 @@ export default function OverviewPage() {
                 </h2>
               </div>
               <p className="max-w-md text-muted lg:justify-self-end">
-                Each link opens the demo at the right spot. It works the same on a phone, with a full-screen menu.
+                Each link opens the demo at the right spot. It works the same on a phone, with a drop-down menu.
               </p>
             </div>
             <ul className="grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
@@ -187,8 +187,8 @@ export default function OverviewPage() {
                 One brand hue, <em className="font-normal text-orchid-200 italic">used with restraint.</em>
               </h2>
               <p className="max-w-md text-lavender">
-                The orchid purple comes from the logo. The demo follows the Fernbrook template&apos;s structure and
-                editorial type, with Fernbrook&apos;s green and rust swapped for Orchid&apos;s colors.
+                The orchid purple comes from the logo. The demo deepens it to a midnight tone for the skyline hero
+                and dark bands, and keeps the rest of the page light so the purple stays an accent.
               </p>
               <dl className="mt-2 grid gap-4 border-t border-paper/15 pt-6 sm:grid-cols-3">
                 {[

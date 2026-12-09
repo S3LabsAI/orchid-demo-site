@@ -1,73 +1,158 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { EnvelopeSimple, Phone } from "@phosphor-icons/react/dist/ssr";
+import { FamilyGallery } from "@/components/family-gallery";
 import { Headshot } from "@/components/headshot";
-import { PhotoGallery } from "@/components/photo-gallery";
-import { QuoteCta } from "@/components/quote-cta";
-import { familyPhotos, team } from "@/lib/site";
+import { HeroBackdrop } from "@/components/hero-backdrop";
+import { familyPhotos, team } from "@/lib/media";
+import { stagger } from "@/lib/motion";
+import { contact, demo, hours, teamFacts } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Meet the team",
-  description: "Phi Dang and Lan Nguyen own and run Orchid Agency Group Inc., an independent insurance brokerage.",
+  description:
+    "Meet Phi Dang and Lan Nguyen, the owners of Orchid Agency Group Inc., with more than two decades of combined insurance experience.",
 };
+
+const h2 = "font-serif text-[clamp(36px,4.4vw,62px)] leading-[1.02] font-medium tracking-[-0.02em] text-balance";
 
 export default function TeamPage() {
   return (
     <>
-      <section className="container-page flex flex-col gap-6 pt-14 pb-12 md:pt-20">
-        <p className="label text-orchid-600">Meet the team</p>
-        <h1 className="h-display max-w-4xl">
-          The people behind <em className="font-normal text-orchid-600 italic">the policies.</em>
+      <Hero />
+      <Owners />
+      <section id="family" aria-label="Family photos" className="bg-lavender py-[120px]">
+        <div className="wrap">
+          <FamilyGallery photos={familyPhotos} />
+        </div>
+      </section>
+      <Consultation />
+    </>
+  );
+}
+
+function Hero() {
+  return (
+    <section className="on-dark relative isolate overflow-hidden bg-midnight pt-[98px] text-paper">
+      <HeroBackdrop deep position="50% 45%" />
+
+      <div className="wrap flex flex-col gap-6 pt-24">
+        <p className="label animate-fade-up text-orchid-200">Meet the team</p>
+        <h1 className="max-w-[1000px] font-serif text-[clamp(46px,7vw,104px)] leading-[0.98] font-medium tracking-[-0.02em]">
+          <span className="line-mask">
+            <span style={stagger(0)}>The people behind</span>
+          </span>
+          <span className="line-mask">
+            <span style={stagger(1)}>
+              <em className="font-normal text-orchid-200">the policies.</em>
+            </span>
+          </span>
         </h1>
-        <p className="max-w-xl text-lg text-muted">
+        <p className="max-w-[580px] animate-fade-up text-[19px] text-mist [animation-delay:500ms]">
           Two owners with more than two decades of combined insurance experience, both graduates of Iowa State
           University.
         </p>
-      </section>
+      </div>
 
-      <section aria-label="Owners" className="container-page pb-20 md:pb-28">
-        <ul className="grid border-t border-line md:grid-cols-2 md:divide-x md:divide-line">
-          {team.map((person, i) => (
-            <li
-              key={person.name}
-              className={`flex flex-col gap-6 border-b border-line py-10 md:border-b-0 ${i === 0 ? "md:pr-10" : "md:pl-10"}`}
-            >
-              <Headshot person={person} sizes="(min-width: 768px) 672px, 150vw" className="max-w-md" />
-              <div className="flex items-baseline justify-between gap-4">
-                <h2 className="font-serif text-4xl font-medium tracking-[-0.01em]">{person.name}</h2>
-                <span className="label text-muted">Since {person.since}</span>
-              </div>
-              <p className="label -mt-3 text-orchid-600">{person.role}</p>
-              <p className="text-[16px] text-ink-700">{person.bio}</p>
-              <div className="mt-auto flex flex-col gap-2 border-t border-line pt-5 font-mono text-[13px]">
-                <a href={person.phoneHref} className="inline-flex w-fit items-center gap-2 hover:text-orchid-600">
-                  <Phone size={16} aria-hidden />
-                  {person.phone}
-                </a>
-                <a href={`mailto:${person.email}`} className="inline-flex w-fit items-center gap-2 hover:text-orchid-600">
-                  <EnvelopeSimple size={16} aria-hidden />
-                  {person.email}
-                </a>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section aria-labelledby="family-heading" className="bg-lavender">
-        <div className="container-page flex flex-col gap-10 py-20 md:py-28">
-          <div className="grid gap-6 lg:grid-cols-2 lg:items-end lg:gap-24">
-            <h2 id="family-heading" className="h-section text-orchid-900">
-              What we protect <em className="font-normal text-orchid-600 italic">at home.</em>
-            </h2>
-            <p className="max-w-md text-orchid-900 lg:justify-self-end">
-              A few photos from the families behind Orchid. Select one to view it larger.
-            </p>
+      <dl className="wrap mt-20 grid animate-fade-up grid-cols-[repeat(auto-fit,minmax(min(260px,100%),1fr))] gap-x-8 pb-14 [animation-delay:700ms]">
+        {teamFacts.map((fact) => (
+          <div key={fact.label} className="flex flex-col gap-2 border-t border-orchid-200/45 pt-[26px] pb-3">
+            <dt className="label text-orchid-200">{fact.label}</dt>
+            <dd className="font-serif text-[38px] leading-[1.1] font-medium tracking-[-0.02em]">{fact.value}</dd>
+            <dd className="text-[15.5px] text-mist">{fact.body}</dd>
           </div>
-          <PhotoGallery photos={familyPhotos} />
-        </div>
-      </section>
+        ))}
+      </dl>
+    </section>
+  );
+}
 
-      <QuoteCta />
-    </>
+function Owners() {
+  const link = "inline-flex min-h-11 items-center gap-3 self-start transition-colors duration-150 hover:text-orchid-600";
+  return (
+    <section aria-label="Owners" className="bg-paper py-[120px]">
+      <div className="wrap grid grid-cols-[repeat(auto-fit,minmax(min(520px,100%),1fr))] gap-x-16 gap-y-[72px]">
+        {team.map((person, i) => (
+          <article
+            key={person.name}
+            data-reveal
+            style={stagger(i * 2)}
+            className="flex flex-col gap-6 border-t border-ink-900 pt-7"
+          >
+            <div className="flex flex-wrap justify-between gap-x-6 gap-y-1.5">
+              <p className="label text-orchid-600">{person.role}</p>
+              <p className="label text-muted">Since {person.since}</p>
+            </div>
+            <Headshot
+              person={person}
+              sizes={person.circular ? "(min-width: 600px) 780px, 150vw" : "(min-width: 600px) 520px, 100vw"}
+              className="max-w-[520px]"
+            />
+            <h2 className="font-serif text-[clamp(40px,4.2vw,58px)] leading-none font-medium tracking-[-0.02em] text-ink-900">
+              {person.name}
+            </h2>
+            <p className="max-w-[560px] text-body">{person.bio}</p>
+            <p className="mt-auto flex flex-col border-t border-line pt-3 font-mono text-sm font-medium text-orchid-950">
+              <a href={person.phoneHref} className={link}>
+                <Phone size={18} aria-hidden />
+                {person.phone}
+              </a>
+              <a href={`mailto:${person.email}`} className={link}>
+                <EnvelopeSimple size={18} aria-hidden />
+                {person.email}
+              </a>
+            </p>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function Consultation() {
+  const points = ["Independent, 20+ carriers", "Personal, commercial and trucking", "Licensed in 14 states"];
+  return (
+    <section id="quote" aria-labelledby="consultation-heading" className="on-dark bg-midnight py-[110px] text-paper">
+      <div className="wrap flex flex-wrap items-center justify-between gap-x-20 gap-y-12">
+        <div className="flex flex-[1_1_420px] flex-col gap-[22px]" data-reveal="left">
+          <p className="label text-orchid-200">Next step</p>
+          <h2 id="consultation-heading" className={`${h2} max-w-[620px]`}>
+            Schedule a <em className="font-normal text-orchid-200">free consultation.</em>
+          </h2>
+          <p className="max-w-[480px] text-lg text-mist">
+            Have questions about your coverage options? Talk to Phi or Lan and we&apos;ll help you find the right
+            protection.
+          </p>
+        </div>
+        <div
+          className="flex flex-[0_1_440px] flex-col gap-3.5 rounded-md border border-orchid-200/30 bg-paper/5 p-8"
+          data-reveal
+          style={stagger(1)}
+        >
+          <h3 className="font-serif text-[28px] leading-[1.1] font-medium tracking-[-0.02em]">Request a quote</h3>
+          <p className="text-[15px] text-mist">No obligation. We reply during office hours: {hours.summary}.</p>
+          <Link
+            href={demo("#quote")}
+            className="mt-2 flex h-[52px] items-center justify-center rounded-sm bg-orchid-200 font-bold text-midnight transition-[transform,background-color] duration-200 hover:-translate-y-0.5 hover:bg-paper"
+          >
+            Start a quote online
+          </Link>
+          <a
+            href={contact.phoneHref}
+            className="flex h-[52px] items-center justify-center rounded-sm border border-orchid-200/60 font-bold transition-[transform,border-color] duration-200 hover:-translate-y-0.5 hover:border-orchid-200"
+          >
+            Call {contact.phone}
+          </a>
+          <ul className="label mt-2 flex flex-col gap-2.5 text-[11px] text-mist">
+            {points.map((point) => (
+              <li key={point} className="flex items-center gap-3">
+                <span aria-hidden className="size-[7px] flex-none rotate-45 bg-orchid-400" />
+                {point}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
   );
 }

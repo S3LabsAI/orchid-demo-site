@@ -3,15 +3,12 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
-  images: {
-    // Team photos and carrier logos are served from the current GoDaddy site's CDN.
-    remotePatterns: [{ protocol: "https", hostname: "img1.wsimg.com", pathname: "/isteam/ip/**" }],
-  },
   async redirects() {
-    // The demo used to live at the root; keep links that were already shared working.
+    // The demo used to live at the root and had its own contact page; keep shared links working.
     return [
       { source: "/meet-the-team-1", destination: "/demo/meet-the-team-1", permanent: false },
-      { source: "/contact", destination: "/demo/contact", permanent: false },
+      { source: "/contact", destination: "/demo#quote", permanent: false },
+      { source: "/demo/contact", destination: "/demo#quote", permanent: false },
     ];
   },
   async rewrites() {

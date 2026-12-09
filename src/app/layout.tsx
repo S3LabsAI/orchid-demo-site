@@ -32,7 +32,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${newsreader.variable} ${karla.variable} ${plexMono.variable} antialiased`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${newsreader.variable} ${karla.variable} ${plexMono.variable} antialiased`}>
       <body className="flex min-h-[100dvh] flex-col">{children}</body>
     </html>
   );
