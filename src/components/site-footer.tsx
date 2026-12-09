@@ -1,71 +1,37 @@
 import Link from "next/link";
-import { BrandMark } from "@/components/brand-mark";
-import { contact, coverage, demo } from "@/lib/site";
-
-const columns = [
-  {
-    title: "Insurance",
-    links: coverage.map((c) => ({ href: demo(`#line-${c.id}`), label: c.title })),
-  },
-  {
-    title: "Agency",
-    links: [
-      { href: demo("#why"), label: "Why Orchid" },
-      { href: demo("/meet-the-team-1"), label: "Meet the team" },
-      { href: demo("#partners"), label: "Carrier partners" },
-      { href: demo("/contact"), label: "Request a quote" },
-    ],
-  },
-  {
-    title: "Contact",
-    links: [
-      { href: contact.phoneHref, label: contact.phone },
-      { href: contact.emailHref, label: contact.email },
-      { href: "https://orchidag.com/privacy", label: "Privacy policy" },
-      { href: "https://orchidag.com/terms-of-service", label: "Terms of service" },
-    ],
-  },
-];
+import { OrchidLogo } from "@/components/orchid-logo";
+import { demo, nav } from "@/lib/site";
 
 export function SiteFooter() {
   return (
-    <footer className="on-dark bg-ink-700 text-line">
-      <div className="container-page grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
-        <div className="flex flex-col gap-5">
-          <BrandMark tone="dark" />
-          <p className="max-w-xs text-[15px]">
-            Independent insurance brokerage for personal, commercial, and trucking coverage.
-          </p>
-          <p className="label text-orchid-200">
-            Mon to Fri 9:00 to 17:00 Central
-            <br />
-            Weekends by mobile and email
+    <footer className="on-dark bg-night pt-14 pb-10 text-haze">
+      <div className="wrap flex flex-col gap-9">
+        <div className="flex flex-wrap items-center justify-between gap-x-12 gap-y-6">
+          <Link href={demo()} aria-label="Orchid Agency Group, home">
+            <OrchidLogo />
+          </Link>
+          <nav aria-label="Footer" className="flex flex-wrap gap-x-8 gap-y-3 text-[15px] font-medium text-mist">
+            {nav.map((item) => (
+              <Link key={item.href} href={item.href} className="transition-colors duration-150 hover:text-paper">
+                {item.label}
+              </Link>
+            ))}
+            <a href="#quote" className="transition-colors duration-150 hover:text-paper">
+              Contact
+            </a>
+          </nav>
+        </div>
+        <div className="flex flex-wrap justify-between gap-x-8 gap-y-2.5 border-t border-orchid-200/20 pt-6 text-sm">
+          <p>© 2026 Orchid Agency Group Inc. All rights reserved.</p>
+          <p className="flex gap-6">
+            <a href="https://orchidag.com/privacy" className="transition-colors duration-150 hover:text-paper">
+              Privacy
+            </a>
+            <a href="https://orchidag.com/terms-of-service" className="transition-colors duration-150 hover:text-paper">
+              Terms
+            </a>
           </p>
         </div>
-
-        {columns.map((col) => (
-          <nav key={col.title} aria-label={col.title} className="flex flex-col gap-3">
-            <h2 className="label mb-1 text-gray-400">{col.title}</h2>
-            {col.links.map((link) =>
-              // Hash links stay plain anchors so the coverage explorer hears `hashchange`.
-              link.href.startsWith("/") && !link.href.includes("#") ? (
-                <Link key={link.label} href={link.href} className="w-fit text-[15px] text-paper hover:text-orchid-200">
-                  {link.label}
-                </Link>
-              ) : (
-                <a key={link.label} href={link.href} className="w-fit text-[15px] text-paper hover:text-orchid-200">
-                  {link.label}
-                </a>
-              ),
-            )}
-          </nav>
-        ))}
-      </div>
-
-      <div className="border-t border-ink-800">
-        <p className="container-page label py-6 text-[10.5px] text-gray-400">
-          © Orchid Agency Group Inc. All rights reserved.
-        </p>
       </div>
     </footer>
   );
