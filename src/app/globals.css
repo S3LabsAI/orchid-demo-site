@@ -61,9 +61,10 @@
       transform: translateY(26px);
     }
   }
+  /* Starts far enough down that the tallest glyph is still below the mask's lower edge. */
   @keyframes line-up {
     from {
-      transform: translateY(110%);
+      transform: translateY(140%);
     }
   }
   @keyframes cue {
@@ -324,11 +325,15 @@
   }
 
   /* Headline lines rise from behind a mask, one after another. */
+  /*
+    The mask is a clip-path, not overflow: hidden. The headline's line-height is tighter than
+    the serif's ascent, so glyph tops (digits, capitals, ascenders) sit above the line box and
+    overflow would shave them. Negative insets let the clip reach past the box without
+    changing the layout: room for any glyph above and below, and no clipping sideways.
+  */
   .line-mask {
     display: block;
-    overflow: hidden;
-    padding-bottom: 0.14em;
-    margin-bottom: -0.14em;
+    clip-path: inset(-0.26em -100vw -0.12em -100vw);
   }
   .line-mask > span {
     display: block;
@@ -380,104 +385,7 @@
     padding-inline: 16px;
   }
   @media (min-width: 640px) {
-    /* Demo site page gutter: wider than the overview's, and fluid. */
-  .wrap {
-    margin-inline: auto;
-    width: 100%;
-    max-width: 1320px;
-    padding-inline: clamp(20px, 3vw, 40px);
-  }
-
-  /*
-    Photo hero. The picture settles out of the dark on load, then drifts slowly;
-    a veil keeps text readable and two soft glows wander over the skyline.
-  */
-  .hero-photo {
-    filter: brightness(1) saturate(1.15) contrast(1.05);
-    animation:
-      hero-settle 2.6s var(--ease-sheet) both,
-      hero-drift 40s ease-in-out 2.6s infinite alternate;
-  }
-  .hero-veil {
-    background:
-      linear-gradient(90deg, rgb(27 19 40 / 0.74) 0%, rgb(27 19 40 / 0.38) 48%, rgb(27 19 40 / 0.12) 100%),
-      linear-gradient(180deg, rgb(27 19 40 / 0.78) 0%, rgb(27 19 40 / 0.34) 22%, rgb(27 19 40 / 0.34) 62%, rgb(27 19 40 / 0.94) 100%);
-  }
-  .hero-veil-deep {
-    background:
-      linear-gradient(90deg, rgb(27 19 40 / 0.9) 0%, rgb(27 19 40 / 0.6) 55%, rgb(27 19 40 / 0.35) 100%),
-      linear-gradient(180deg, rgb(27 19 40 / 0.92) 0%, rgb(27 19 40 / 0.66) 26%, rgb(27 19 40 / 0.66) 58%, rgb(27 19 40 / 0.97) 100%);
-  }
-  .hero-glow {
-    position: absolute;
-    inset: -20%;
-    pointer-events: none;
-    mix-blend-mode: soft-light;
-    background:
-      radial-gradient(40% 35% at 70% 68%, rgb(226 190 255 / 0.6), transparent 70%),
-      radial-gradient(35% 30% at 18% 85%, rgb(118 85 162 / 0.55), transparent 70%);
-    animation: glow-drift 18s ease-in-out infinite alternate;
-  }
-  /* The photo slides a little slower than the page, where the browser supports scroll timelines. */
-  @supports (animation-timeline: scroll()) {
-    .hero-parallax {
-      animation: hero-parallax linear both;
-      animation-timeline: scroll(root block);
-      animation-range: 0px 100vh;
-    }
-  }
-
-  /* Headline lines rise from behind a mask, one after another. */
-  .line-mask {
-    display: block;
-    overflow: hidden;
-    padding-bottom: 0.14em;
-    margin-bottom: -0.14em;
-  }
-  .line-mask > span {
-    display: block;
-    animation: var(--animate-line-up);
-    animation-delay: calc(var(--i, 0) * 120ms + 150ms);
-  }
-
-  /* Box map of the United States. */
-  .tile {
-    display: flex;
-    min-width: 0;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    border-radius: 3px;
-    font-family: var(--font-mono);
-    font-size: 10.5px;
-    font-weight: 500;
-    line-height: 1;
-    transition: background-color 200ms ease;
-  }
-  .tile-on {
-    background: var(--color-orchid-800);
-    color: var(--color-paper);
-  }
-  .tile-on:hover {
-    background: var(--color-orchid-600);
-  }
-  .tile-off {
-    background: #e9e5ee;
-    color: var(--color-slate);
-  }
-  .tile-narrow {
-    font-size: 9px;
-  }
-  @media (max-width: 700px) {
-    .tile {
-      font-size: 8px;
-    }
-    .tile-narrow {
-      font-size: 0;
-    }
-  }
-
-  .container-page {
+    .container-page {
       padding-inline: 32px;
     }
   }
