@@ -8,7 +8,7 @@ const REPO = "https://github.com/S3LabsAI/orchid-demo-site";
 
 const demoPages = [
   { href: demo(), label: "Home", note: "Skyline hero, carriers, coverage, states map" },
-  { href: demo("/meet-the-team-1"), label: "Meet the team", note: "Owner profiles and family photos" },
+  { href: demo("/meet-the-team-1"), label: "Meet the team", note: "Phi, Lan and Victoria, plus family photos" },
   { href: demo("#quote"), label: "Request a quote", note: "Contact details and quote form" },
 ];
 
